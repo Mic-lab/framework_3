@@ -1,7 +1,7 @@
 import pygame
 import colorsys
 from copy import deepcopy
-from .font import FONTS
+from .font import fonts
 from . import sfx
 
 class Button:
@@ -74,7 +74,7 @@ class Button:
         pygame.draw.rect(self.surf, self.colors['fill'], (x, y, w, h), border_radius=2)
         # pygame.draw.aaline(self.surf, self.colors['text'], (x, y), (x, y + h - 2))
         # pygame.draw.aaline(self.surf, self.colors['text'], (x, y), (x + w - 1, y))
-        text_img = FONTS[self.presets[self.preset].get('font', 'basic')].get_surf(self.text, color=self.colors['text'])
+        text_img = fonts[self.presets[self.preset].get('font', 'basic')].get_surf(self.text, color=self.colors['text'])
         self.surf.blit(text_img, (rect.centerx - text_img.get_width()*0.5,
                              rect.centery - text_img.get_height()*0.5 - 1))
         

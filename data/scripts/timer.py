@@ -1,14 +1,20 @@
 class Timer:
 
-    def __init__(self, duration):
+    def __init__(self, duration, done=False, capped=True):
         self.duration = duration
-        self.reset()
+        if done:
+            self.frame = self.duration
+            self.done = True
+        else:
+            self.reset()
+        self.capped = capped
 
     def reset(self):
         self.frame = 0
         self.done = False
 
     def update(self):
+        if self.capped and self.done: return
         self.frame += 1
         self.done = self.frame == self.duration
 

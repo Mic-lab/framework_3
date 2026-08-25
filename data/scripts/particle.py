@@ -76,7 +76,6 @@ class ParticleGenerator:
     @classmethod
     def from_template(cls, pos, template_key, **overwrites):
         config = ParticleGenerator.TEMPLATES[template_key]
-        # https://stackoverflow.com/questions/38987/how-do-i-merge-two-dictionaries-in-a-single-expression-in-python
         config = config | overwrites  
         return cls(pos=pos, **config)
 

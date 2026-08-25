@@ -20,7 +20,7 @@ class Font:
         surf = pygame.Font.render(self.obj, text, self.antialias, color)
         return surf
 
-FONTS = {
+fonts = {
     'regular': Font('ProggyClean', 16, (240, 240, 240)),
     'basic': Font('Minecraftia', 8, (240, 240, 240)),
 }

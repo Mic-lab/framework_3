@@ -2,7 +2,7 @@ from .state import State
 from ..mgl import shader_handler
 from ..import utils
 from ..button import Button
-from ..font import FONTS
+from ..font import fonts
 from ..import animation
 from ..entity import Entity, PhysicsEntity
 from ..timer import Timer
@@ -25,29 +25,25 @@ class Menu(State):
             'scale': Button(rects[4], f'Window Scale ({config.SCALE}x)', 'basic'),
         }
 
-        self.surf = Entity((0, 0), 'test')
-        self.entity = PhysicsEntity(pos=(150, 30), name='side', action='idle')
+        self.img_entity = Entity((0, 0), 'test')
+        self.player = PhysicsEntity(pos=(150, 30), name='side', action='idle')
         self.e_speed = 1.5
-        self.timer = None
+        self.timer = Timer(20, done=True)
         self.particle_gens = [ParticleGenerator.from_template((200, 200), 'angle test'),
                               ParticleGenerator.from_template((300, 200), 'color test')]
+        self.text = fonts['basic'].get_surf('''[WASD] Move
+[LMB] Particles
+[RMB] Chromatic Aberration''', color=(0, 150, 200))
 
     def sub_update(self):
 
-        if self.timer:
-            if self.timer.done:
-                self.timer = None
-            else:
-                self.timer.update()
-
         if self.handler.inputs['pressed'].get('mouse3'):
-            self.timer = Timer(60)
+            self.timer.reset()
 
         self.handler.canvas.fill((20, 20, 20))
 
-        self.surf.real_pos = self.handler.inputs['mouse pos']
-        self.surf.render(self.handler.canvas)
-        # self.handler.canvas.blit(self.surf, self.handler.inputs['mouse pos'])
+        self.img_entity.real_pos = self.handler.inputs['mouse pos']
+        self.img_entity.render(self.handler.canvas)
 
         if self.handler.inputs['pressed'].get('mouse1'):
             self.particle_gens.append(ParticleGenerator.from_template(self.handler.inputs['mouse pos'], 'smoke'))
@@ -80,31 +76,34 @@ class Menu(State):
                     shader_handler.ctx.viewport = (0, 0, config.SCREEN_SIZE[0], config.SCREEN_SIZE[1])
                     btn.text = f'Window Scale ({config.SCALE}x)'
 
-        self.entity.vel = [0, 0]
+        self.player.vel = [0, 0]
         if self.handler.inputs['held'].get('a'):
-            self.entity.vel[0] -= self.e_speed
-            self.entity.animation.flip[0] = True
+            self.player.vel[0] -= self.e_speed
+            self.player.animation.flip[0] = True
         elif self.handler.inputs['held'].get('d'):
-            self.entity.vel[0] += self.e_speed
-            self.entity.animation.flip[0] = False
+            self.player.vel[0] += self.e_speed
+            self.player.animation.flip[0] = False
         if self.handler.inputs['held'].get('w'):
-            self.entity.vel[1] -= self.e_speed
+            self.player.vel[1] -= self.e_speed
         elif self.handler.inputs['held'].get('s'):
-            self.entity.vel[1] += self.e_speed
+            self.player.vel[1] += self.e_speed
 
-        if any(self.entity.vel):
-            self.entity.animation.set_action('run')
+        if any(self.player.vel):
+            self.player.animation.set_action('run')
         else:
-            self.entity.animation.set_action('idle')
+            self.player.animation.set_action('idle')
 
-        self.entity.update([btn.rect for btn in self.buttons.values()])
-        self.entity.render(self.handler.canvas)
+        self.player.update([btn.rect for btn in self.buttons.values()])
+        self.player.render(self.handler.canvas)
+
+        self.handler.canvas.blit(self.text, (50, 200))
 
         text = [f'{round(self.handler.clock.get_fps())} fps',
-                f'vel = {self.entity.vel}',
+                f'vel = {self.player.vel}',
                 # pprint.pformat(Particle.cache)
                 ]
-        self.handler.canvas.blit(FONTS['basic'].get_surf('\n'.join(text)), (0, 0))
+        self.handler.canvas.blit(fonts['basic'].get_surf('\n'.join(text)), (0, 0))
 
-        # shader_handler.vars['shakeTimer'] = -1 if not self.timer else self.timer.ratio ** 2
-        shader_handler.vars['caTimer'] = -1 if not self.timer else self.timer.ratio ** 2
+        shader_handler.vars['caTimer'] = 1-self.timer.ratio ** 0.5
+
+        self.timer.update()

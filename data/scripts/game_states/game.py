@@ -2,6 +2,7 @@ import pygame
 from .state import State
 # from .menu import Menu
 from ..button import Button
+from ..font import fonts
 
 class Game(State):
 
