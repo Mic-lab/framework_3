@@ -53,19 +53,19 @@ class ParticleGenerator:
 
     TEMPLATES = {
         'smoke': {
-            'base_particle': Particle(action='basic', vel=(0, 0)),
+            'base_particle': lambda: Particle(action='basic', vel=(0, 0)),
             'vel_randomness': 0.5,
             'rate': 10
         },
         'angle test': {
-            'base_particle': Particle(action='arrow', vel=(0, -2), acceleration=(0, 0.05), angled=True, color=(50, 100, 240)),
+            'base_particle': lambda: Particle(action='arrow', vel=(0, -2), acceleration=(0, 0.05), angled=True, color=(50, 100, 240)),
             'vel_randomness': 1,
             'rate': 3,
             'inverse_rate': True,
             'duration': None,
         },
         'color test': {
-            'base_particle': Particle(action='group', vel=(0, -2), color=(255, 0, 68)),
+            'base_particle': lambda: Particle(action='group', vel=(0, -2), color=(255, 0, 68)),
             'vel_randomness': 0.5,
             'rate': 8,
             'inverse_rate': True,
@@ -91,7 +91,7 @@ class ParticleGenerator:
         self.done = False
 
     def generate_particle(self):
-        particle = self.base_particle.copy()
+        particle = self.base_particle()
         particle.real_pos = self.pos - 0.5 * Vector2(particle.animation.size)
         vel_offset = random.uniform(0, self.vel_randomness) * Vector2(1, 0)
         vel_offset = vel_offset.rotate(random.uniform(0, 360))

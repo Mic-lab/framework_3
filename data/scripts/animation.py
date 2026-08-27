@@ -105,6 +105,10 @@ class Animation:
             else:
                 continue
 
+        print(f'{" Animation DB ":{"-"}^80}')
+        pprint(cls.animation_db)
+        print('_'*80)
+
     def __init__(self, name, action, flip=None):
         self.name = name
         self.size = Animation.animation_db[self.name]['size']
@@ -163,8 +167,3 @@ class Animation:
         self.animation_frame = 0
         self.game_frame = 0
 
-Animation.load_db()
-
-print(f'{" Animation DB ":{"-"}^80}')
-pprint(Animation.animation_db)
-print('_'*80)

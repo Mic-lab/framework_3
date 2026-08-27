@@ -14,12 +14,21 @@ def play_music(file_name, *args, **kwargs):
     pygame.mixer.music.play(*args, **kwargs)
 
 def load_sounds():
+    print('Loading sounds...')
     sounds = {}
     for file in os.listdir(SOUNDS_DIR):
         full_file = os.path.join(SOUNDS_DIR, file)
         sound = pygame.mixer.Sound(full_file)
-        print(sound)
+        print(f'Loading {file}')
         sounds[file] = sound
     return sounds
 
+def init_custom_music():
+    pygame.mixer.set_reserved(0)
+
+def play_custom_music(*args, **kwargs):
+    pygame.mixer.Channel(0).play(*args, **kwargs)
+
 sounds = load_sounds()
+
+

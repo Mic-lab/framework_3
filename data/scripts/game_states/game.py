@@ -15,12 +15,12 @@ class Game(State):
         }
 
     def sub_update(self):
-        self.handler.canvas.fill((20, 20, 20))
+        self.game_surf.fill((20, 20, 20))
 
         # Update Buttons
         for key, btn in self.buttons.items():
-            btn.update(self.handler.inputs)
-            btn.render(self.handler.canvas)
+            btn.update(self.inputs)
+            btn.render(self.game_surf)
 
             if btn.clicked:
                 if key == 'menu':

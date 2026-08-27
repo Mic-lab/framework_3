@@ -115,12 +115,8 @@
   "format": "RGBA8888",
   "size": { "w": 88, "h": 30 },
   "scale": "1",
-  "frameTags": [
-   { "name": "idle", "from": 0, "to": 3, "direction": "forward" },
-   { "name": "run", "from": 5, "to": 12, "direction": "forward" }
-  ],
   "slices": [
-   { "name": "rect", "color": "#0000ffff", "keys": [{ "frame": 0, "bounds": {"x": 26, "y": 17, "w": 11, "h": 15 } }] }
+   { "name": "rect", "color": "#0000ffff", "keys": [{ "frame": 0, "bounds": {"x": 26, "y": 24, "w": 11, "h": 8 } }] }
   ]
  }
 }

@@ -23,6 +23,8 @@
     - alpha
     - glow
 - animations
+    **Store the smallest image possible without transparent space.
+        - The way I'm doing it rn is especially bad for particles. 
     ~ static images, nothing in animation
         - stored weirdly
     / when loading, if key in imgs, use that, else, check the other dict
@@ -55,6 +57,7 @@ Unimportant
   happens when flipping with an asymetrical rect, so it doesn't happen so not a
   big deal frequently. And if it does happen, it just makes a snappy clip once
   you move, so not a big deal
+    ^ idk what i meant by this but just make sure rect stays the same when image is flipped basically
 - load_db for StaticImg could be done recursivly to allow you to organize. keys could be unique or include path
   images in different folders
 

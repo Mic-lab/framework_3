@@ -4,17 +4,29 @@ from data.scripts import config
 from data.scripts import utils
 from data.scripts.mgl import shader_handler
 from data.scripts import game_states
+from data.scripts.screen import create_screen
 from data.scripts.transition import Transition, TransitionState
+from data.scripts.animation import Animation
+from data.scripts import sfx
 
 class GameHandler:
 
     def __init__(self):
+
+        create_screen()
+        shader_handler.post_screen_init()
+        Animation.load_db()
+        sfx.init_custom_music()
         self.states = game_states
-        self.canvas = pygame.Surface(config.CANVAS_SIZE)
+        self.set_canvas_size(config.GAME_SIZE)
         self.clock = pygame.time.Clock()
         self.inputs = {'pressed': {}, 'released': {}, 'held': {}}
         self.set_state(self.states.Menu)
         self.transition = Transition()
+
+    def set_canvas_size(self, size):
+        self.canvas = pygame.Surface(size)
+        self.game_pan = self.get_game_pan()
 
     def set_state(self, state):
         self.state = state(self)
@@ -30,13 +42,18 @@ class GameHandler:
         shader_handler.vars['transitionTimer'] = self.transition.timer.get_ease_squared()
         shader_handler.vars['transitionState'] = self.transition.state
 
+    def get_game_pan(self):
+        game_pan = 0.5*(pygame.Vector2(self.canvas.get_size()) - (pygame.Vector2(config.GAME_SIZE)))
+        game_pan.x, game_pan.y = int(game_pan.x), int(game_pan.y)
+        return game_pan
+
     def handle_input(self):
         for key in self.inputs['pressed']:
             self.inputs['pressed'][key] = self.inputs['released'][key] = False
 
         mx, my = pygame.mouse.get_pos()
-        self.inputs['mouse pos'] = (mx // config.SCALE, my // config.SCALE)
-        self.inputs['unscaled mouse pos'] = mx, my
+        self.inputs['mouse_pos'] = (mx // config.scale, my // config.scale)
+        self.inputs['unscaled_mouse_pos'] = mx, my
 
         for event in pygame.event.get():
 
@@ -67,6 +84,10 @@ class GameHandler:
         while self.running:
             self.handle_input()
 
+            # Commented out cause this makes the transitions go black
+            # instead of keeping the after image of the previous state's
+            # render
+            # self.canvas.fill((0, 0, 0))
             if self.transition.state != TransitionState.STARTING:
                 self.state.update()
 

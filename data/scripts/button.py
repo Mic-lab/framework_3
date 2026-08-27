@@ -82,7 +82,7 @@ class Button:
         old_state = self.state
 
         self.clicked = False
-        if self.rect.collidepoint(inputs.get('mouse pos')):
+        if self.rect.collidepoint(inputs.get('game_mouse_pos')):
             if not self.selected:
                 sfx.sounds[select_sound].play()
             self.selected = True

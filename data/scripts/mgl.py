@@ -13,8 +13,14 @@ def update_tex(tex, surf):
 class ShaderHandler:
 
     def __init__(self):
-        vert_shader = read_txt('data/scripts/shaders/vert.glsl')
-        frag_shader = read_txt('data/scripts/shaders/frag.glsl')
+        self.vert_shader = read_txt('data/scripts/shaders/vert.glsl')
+        self.frag_shader = read_txt('data/scripts/shaders/frag.glsl')
+        self.surfs = {}
+        self.vars = {}
+        self.shader_surfs_ids = {}
+        self.used_textures = []
+
+    def post_screen_init(self):
         self.ctx = moderngl.create_context()
 
         self.quad_buffer = self.ctx.buffer(data=array('f', [
@@ -24,12 +30,8 @@ class ShaderHandler:
             -1.0, -1.0, 0.0, 1.0,  # bottomleft
             1.0, -1.0, 1.0, 1.0,   # bottomright
         ]))
-        self.program = self.ctx.program(vertex_shader=vert_shader, fragment_shader=frag_shader)
+        self.program = self.ctx.program(vertex_shader=self.vert_shader, fragment_shader=self.frag_shader)
         self.render_object = self.ctx.vertex_array(self.program, [(self.quad_buffer, '2f 2f', 'vert', 'texcoord')])
-        self.surfs = {}
-        self.vars = {}
-        self.shader_surfs_ids = {}
-        self.used_textures = []
 
     def render(self):
         self.transfer_surfs()
