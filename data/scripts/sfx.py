@@ -26,8 +26,8 @@ def load_sounds():
 def init_custom_music():
     pygame.mixer.set_reserved(0)
 
-def play_custom_music(*args, **kwargs):
-    pygame.mixer.Channel(0).play(*args, **kwargs)
+def play_custom_music(sound, loops=-1):
+    pygame.mixer.Channel(0).play(sound, loops)
 
 sounds = load_sounds()
 

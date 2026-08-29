@@ -26,16 +26,22 @@ class Button:
         self.selected = False
         self.clicked = False
         self.released = False
+        self.disabled = False
         self.generate_surf()
 
     @property
     def state(self):
-        if self.clicked: return 2
+        if self.disabled: return 3
+        elif self.clicked: return 2
         elif self.selected: return 1
         else: return 0
         
     @property
     def colors(self):
+        if self.disabled:
+            colors = self.presets[self.preset]['colors'].copy()
+            colors['fill'] = colors['border']
+            return colors
         if not self.selected:
             return self.presets[self.preset]['colors']
         else:
@@ -61,6 +67,14 @@ class Button:
                 modes[key] = color
             return modes
 
+    def disable(self):
+        self.disabled = True
+        self.generate_surf()
+
+    def enable(self):
+        self.disabled = False
+        self.generate_surf()
+
     def generate_surf(self):
         self.surf = pygame.Surface(self.rect.size)
         self.surf.set_colorkey((0, 0, 0))
@@ -79,6 +93,7 @@ class Button:
                              rect.centery - text_img.get_height()*0.5 - 1))
         
     def update(self, inputs, select_sound='select.wav', click_sound='click.wav'):
+        if self.disabled: return
         old_state = self.state
 
         self.clicked = False

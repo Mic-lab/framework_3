@@ -17,6 +17,7 @@ class GameHandler:
         shader_handler.post_screen_init()
         Animation.load_db()
         sfx.init_custom_music()
+
         self.states = game_states
         self.set_canvas_size(config.GAME_SIZE)
         self.clock = pygame.time.Clock()

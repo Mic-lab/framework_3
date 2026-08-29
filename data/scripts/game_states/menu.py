@@ -23,7 +23,7 @@ class Menu(State):
             'music 1': Button(get_rect(1), 'music 1', 'basic'),
             'music 2': Button(get_rect(2), 'music 2', 'basic'),
             'stop': Button(get_rect(3), 'stop', 'basic'),
-            'scale': Button(get_rect(4), f'Window Scale ({config.scale}x)', 'basic'),
+            'scale': Button(get_rect(4), f'Window Scale', 'basic'),
             'fullscreen': Button(get_rect(5), f'Fullscreen', 'basic')
         }
 
@@ -36,6 +36,7 @@ class Menu(State):
         self.text = fonts['basic'].get_surf('''[WASD] Move
 [LMB] Particles
 [RMB] Chromatic Aberration''', color=(0, 150, 200))
+        sfx.play_custom_music(sfx.sounds['song_1.wav'])
 
     def sub_update(self):
 
@@ -76,7 +77,7 @@ class Menu(State):
                     config.screen_size = config.scale*config.GAME_SIZE[0], config.scale*config.GAME_SIZE[1]
                     screen.create_screen()
                     shader_handler.ctx.viewport = (0, 0, config.screen_size[0], config.screen_size[1])
-                    btn.text = f'Window Scale ({config.scale}x)'
+                    # btn.text = f'Window Scale ({config.scale}x)'
                 elif key == 'fullscreen':
 
                     if pygame.display.is_fullscreen():
@@ -87,6 +88,9 @@ class Menu(State):
                         screen.create_screen()
                         shader_handler.ctx.viewport = (0, 0, *config.screen_size)
                         
+                        self.buttons['scale'].enable()
+                        # self.buttons['scale'].text = f'Window Scale ({config.scale}x)'
+
                     else:
                         # desktop_size = pygame.display.get_desktop_sizes()[0]
                         # ^ There's also this but not sure how this works for dual monitor setup:
@@ -106,6 +110,8 @@ class Menu(State):
 
                         pygame.display.toggle_fullscreen()
                         shader_handler.ctx.viewport = (0, 0, *config.screen_size)
+
+                        self.buttons['scale'].disable()
 
         self.player.vel = [0, 0]
         if self.inputs['held'].get('a'):
