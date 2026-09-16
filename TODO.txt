@@ -5,6 +5,8 @@
 - Make variables more clear when loading spritesheet method. Or just mkae less redundant variables
 - Animated text tags 
 - property methods for timer ease functions or actually sepreated ease in a different class
+- When loading animations, load the smallest image and have an offset for every frame.
+    - This is a minor optimization but for particles it might make a decent difference. One big particles would increase the transparent image size of all particles
 --------------------------------
 
 - comment
