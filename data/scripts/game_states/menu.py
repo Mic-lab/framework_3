@@ -9,6 +9,7 @@ from ..timer import Timer
 from ..particle import Particle, ParticleGenerator
 from .. import sfx
 from .. import screen, config
+import random
 import pygame
 
 class Menu(State):
@@ -35,8 +36,8 @@ class Menu(State):
                               ParticleGenerator.from_template((300, 200), 'color test')]
         self.text = fonts['basic'].get_surf('''[WASD] Move
 [LMB] Particles
-[RMB] Chromatic Aberration''', color=(0, 150, 200))
-        sfx.play_custom_music(sfx.sounds['song_1.wav'])
+[RMB] Chromatic Aberration
+[SPACE] Hitframe                            ''', color=(0, 150, 200))
 
     def sub_update(self):
 
@@ -49,7 +50,26 @@ class Menu(State):
         self.img_entity.render(self.game_surf)
 
         if self.inputs['pressed'].get('mouse1'):
-            self.particle_gens.append(ParticleGenerator.from_template(self.inputs['game_mouse_pos'], 'smoke'))
+
+            # Example on how to overwrite the particle
+            a = random.randint(0, 359)
+            def particle_creator():
+                base_particle = ParticleGenerator.TEMPLATES['smoke']['base_particle']()
+                base_particle.vel = pygame.Vector2(0, random.uniform(1, 2))
+                base_particle.vel.rotate_ip(a)
+                return base_particle
+            self.particle_gens.append(
+                    ParticleGenerator.from_template(
+                        self.inputs['game_mouse_pos'],
+                        'smoke',
+                        base_particle=particle_creator))
+
+        if self.inputs['pressed'].get('space'):
+            sfx.sounds['glass_break.wav'].play()
+            self.request_hitstop(10)
+            self.particle_gens.append(ParticleGenerator.from_template(self.player.rect.center, 'poof'))
+            self.particle_gens.append(ParticleGenerator.from_template(self.player.rect.center + pygame.Vector2(10, 0), 'sparks'))
+            
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
         for particle_gen in self.particle_gens:

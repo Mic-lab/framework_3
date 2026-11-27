@@ -8,7 +8,6 @@ class Entity:
         self.real_pos = Vector2(pos)
         self.name = name
         self.animation = Animation(name, action)
-        self.flip = [False, False]
 
     @property
     def pos(self):
@@ -35,9 +34,14 @@ class Entity:
     def update(self):
         return self.animation.update()
 
-    def render(self, surf):
-        # pygame.draw.rect(surf, (255, 0, 0), self.rect)
-        surf.blit(self.img, self.pos)
+    def render(self, surf, offset=(0, 0)):
+
+        # try:
+        #     # pygame.draw.rect(surf, (255, 0, 0), self.rect, width=1)
+        #     pygame.draw.rect(surf, (255, 0, 0), (*(self.pos+offset), *self.img.get_size()), width=1)
+        # except KeyError: pass
+
+        surf.blit(self.img, self.pos + offset)
 
     def __repr__(self):
         return f'<{self.name}>'

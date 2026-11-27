@@ -49,8 +49,10 @@ class GameHandler:
         return game_pan
 
     def handle_input(self):
-        for key in self.inputs['pressed']:
-            self.inputs['pressed'][key] = self.inputs['released'][key] = False
+        # NOTE: inputs is a dict with all values that have True (except mouse_pos).
+        # So it probably makes more sense for it to be a set instead. Mentionned in TODO.
+        self.inputs['pressed'].clear()
+        self.inputs['released'].clear()
 
         mx, my = pygame.mouse.get_pos()
         self.inputs['mouse_pos'] = (mx // config.scale, my // config.scale)

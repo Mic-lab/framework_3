@@ -11,12 +11,13 @@ class Particle(PhysicsEntity):
     ANGLE_ROUNDING = 10
     cache = {}
 
-    def __init__(self, pos=(0, 0), angled=False, color=None, *args, **kwargs):
+    def __init__(self, pos=(0, 0), friction=1, angled=False, color=None, *args, **kwargs):
         name = 'particles'
         super().__init__(pos=pos, name=name, *args, **kwargs)
         self.angled = angled
         self.color = color
         self.alive = True
+        self.friction = friction
 
     @property
     def cache_key(self):
@@ -45,17 +46,23 @@ class Particle(PhysicsEntity):
 
     def update(self, *args, **kwargs):
         self.alive = not super().update(*args, **kwargs)
+        self.vel *= self.friction
 
     def copy(self):
         return deepcopy(self)
+
+    def render(self, surf, offset=(0, 0)):
+        offset -= 0.5*pygame.Vector2(self.img.get_size())
+        super().render(surf, offset)
 
 class ParticleGenerator:
 
     TEMPLATES = {
         'smoke': {
-            'base_particle': lambda: Particle(action='basic', vel=(0, 0)),
+            'base_particle': lambda: Particle(action='basic', vel=(2, 0)),
             'vel_randomness': 0.5,
-            'rate': 10
+            'rate': 3,
+            'duration': 3
         },
         'angle test': {
             'base_particle': lambda: Particle(action='arrow', vel=(0, -2), acceleration=(0, 0.05), angled=True, color=(50, 100, 240)),
@@ -70,6 +77,18 @@ class ParticleGenerator:
             'rate': 8,
             'inverse_rate': True,
             'duration': None,
+        },
+        'poof': {
+            'base_particle': lambda: Particle(action='basic2', friction=0.95, vel=(5, 0), color=(255, 0, 68), angled=True),
+            'vel_randomness': 4,
+            'rate': 1,
+            'duration': 8,
+        },
+        'sparks': {
+            'base_particle': lambda: Particle(action='spark', friction=0.98, vel=(8, 0), color=(255, 250, 220), angled=True),
+            'vel_randomness': 1,
+            'rate': 2,
+            'duration': 1,
         },
     }
 
@@ -92,7 +111,7 @@ class ParticleGenerator:
 
     def generate_particle(self):
         particle = self.base_particle()
-        particle.real_pos = self.pos - 0.5 * Vector2(particle.animation.size)
+        particle.real_pos = pygame.Vector2(self.pos)
         vel_offset = random.uniform(0, self.vel_randomness) * Vector2(1, 0)
         vel_offset = vel_offset.rotate(random.uniform(0, 360))
         particle.vel += vel_offset

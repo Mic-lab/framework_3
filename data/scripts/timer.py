@@ -8,15 +8,20 @@ class Timer:
         else:
             self.reset()
         self.capped = capped
+        self.just_finished = False
 
     def reset(self):
         self.frame = 0
         self.done = False
 
     def update(self):
-        if self.capped and self.done: return
+        if self.capped and self.done:
+            self.just_finished = False
+            return
         self.frame += 1
+        was_done = self.done
         self.done = self.frame == self.duration
+        self.just_finished = not was_done and self.done
 
     def get_ease_squared(self):
         # return 1 - (1 - self.frame) ** 2

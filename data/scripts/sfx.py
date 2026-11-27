@@ -21,12 +21,20 @@ def load_sounds():
         sound = pygame.mixer.Sound(full_file)
         print(f'Loading {file}')
         sounds[file] = sound
+
+        if file == 'glass_break.wav':
+            v = 0.3
+        else:
+            v = 0.5
+        sound.set_volume(v)
     return sounds
 
 def init_custom_music():
+    return
     pygame.mixer.set_reserved(0)
 
 def play_custom_music(sound, loops=-1):
+    raise NotImplemented()
     pygame.mixer.Channel(0).play(sound, loops)
 
 sounds = load_sounds()

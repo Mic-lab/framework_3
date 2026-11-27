@@ -7,6 +7,28 @@
 - property methods for timer ease functions or actually sepreated ease in a different class
 - When loading animations, load the smallest image and have an offset for every frame.
     - This is a minor optimization but for particles it might make a decent difference. One big particles would increase the transparent image size of all particles
+- im using top for collisions. Should be up or maybe change both to up
+- also might be nice to have a way to handle on_collision behavior or at least store the tiles that are collided on.
+- ALso seperate colliion logic like the way it was done in backstab sliding
+- timer should have inverse mode
+- add easing functions!
+- further abstract sounds and stuff like that
+- also have common stuff in shader like scale and px uvs ...
+- also probably a better way of handling -1 timers
+- zengl for web?
+- exe support without virus flag. Ask jffh how he did it
+
+- animation flipping causes problems. Solution like this might help
+    def render(self, surf, offset=(0,0)):
+        # pygame.draw.rect(surf, (255, 0, 0), self.rect)
+        render_pos = self.pos + offset
+        if self.animation.flip[0]:
+            render_pos[0] += self.animation.rect.left - (self.animation.img.get_width() - self.animation.rect.right)
+
+- Make timer that counts down (useful for making a timer where u don't know how long to set for. Freeze frame for example)
+- Abstract input stuff in another class.
+    - Maybe dictionnary is not ideal also (cause the True value doesnt rly matter)
+
 --------------------------------
 
 - comment
